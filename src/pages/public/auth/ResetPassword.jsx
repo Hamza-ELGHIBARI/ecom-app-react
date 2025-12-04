@@ -27,12 +27,9 @@ export default function ResetPassword() {
     <PublicLayout>
       <div className="max-w-md mx-auto border rounded-lg shadow p-6">
         <h2 className="text-2xl font-bold mb-4 text-center">Réinitialiser le mot de passe</h2>
-
         <p className="text-gray-600 text-center mb-4">Entrez votre email pour recevoir un lien de réinitialisation.</p>
-
         {error && <div className="text-red-600 mb-3">{error}</div>}
         {message && <div className="text-green-600 mb-3 break-words">{message}</div>}
-
         <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
           <input
             type="email"
