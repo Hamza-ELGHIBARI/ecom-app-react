@@ -1,32 +1,55 @@
-import { Link } from "react-router-dom";
+import { createOrder } from "../../../api/orderApi";
+import useAuth from "../../../hooks/useAuth";
+import { useCart } from "../../../hooks/useCart";
+import { useDelivery } from "../../../hooks/useDelivery";
 
 export default function CheckoutPage() {
-	return (
-			<section className="max-w-3xl mx-auto">
-				<h2 className="text-2xl font-bold mb-4">Paiement</h2>
+  const { items, total, clearCart } = useCart();
+  const { address } = useDelivery();
+  const { user } = useAuth();
 
-				<div className="bg-white shadow rounded-lg p-6">
-					<div className="mb-4">
-						<label className="block text-sm font-medium text-gray-700">Nom complet</label>
-						<input className="mt-1 block w-full border rounded px-3 py-2" placeholder="Jean Dupont" />
-					</div>
+  async function pay() {
+    const { order } = await createOrder({
+      userId: user.id,
+      items,
+      deliveryAddress: address,
+    });
 
-					<div className="mb-4">
-						<label className="block text-sm font-medium text-gray-700">Adresse</label>
-						<input className="mt-1 block w-full border rounded px-3 py-2" placeholder="1 rue Exemple, 75000" />
-					</div>
+    clearCart();
+    alert("Commande créée !");
+  }
 
-					<div className="mb-4">
-						<label className="block text-sm font-medium text-gray-700">Informations de carte</label>
-						<input className="mt-1 block w-full border rounded px-3 py-2" placeholder="4111 1111 1111 1111" />
-					</div>
+  if (!address) return <div>Aucune adresse. Retournez choisir une adresse.</div>;
 
-					<div className="flex justify-between items-center">
-						<Link to="/client/cart" className="underline text-sm">Retour au panier</Link>
-						<button className="bg-green-600 text-white px-4 py-2 rounded">Payer</button>
-					</div>
-				</div>
-			</section>
-	);
+  return (
+    <section className="max-w-3xl mx-auto">
+      <h2 className="text-2xl font-bold mb-4">Paiement</h2>
+
+      <div className="mb-4 p-3 border rounded">
+        <h4 className="font-semibold">Adresse de livraison</h4>
+        <p>{address.label}</p>
+        <p>Lat: {address.lat.toFixed(5)} - Lng: {address.lng.toFixed(5)}</p>
+      </div>
+
+      <div className="bg-white shadow rounded-lg p-6">
+        {items.map((item) => (
+          <div key={item.id} className="py-2 flex justify-between">
+            <span>{item.name}</span>
+            <span>{(item.qty * item.price).toFixed(2)} DH</span>
+          </div>
+        ))}
+
+        <div className="mt-4 font-bold text-lg">
+          Total : {total.toFixed(2)} DH
+        </div>
+
+        <button
+          className="mt-4 bg-green-600 text-white px-4 py-2 rounded"
+          onClick={pay}
+        >
+          Payer
+        </button>
+      </div>
+    </section>
+  );
 }
-

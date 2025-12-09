@@ -1,4 +1,4 @@
-export default function OrdersPage() {
+export default function OrdersList() {
   const orders = [
     { id: 1, customer: "John Doe", total: 230, status: "Pending" },
     { id: 2, customer: "Sarah Smith", total: 820, status: "Delivered" },

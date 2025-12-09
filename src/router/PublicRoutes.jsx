@@ -19,7 +19,7 @@ export default function PublicRoutes() {
 
       {/* Produits (relative paths) */}
       <Route path="products" element={<ProductList />} />
-      <Route path="products/:id" element={<ProductDetails />} />
+      <Route path="products/:id/details" element={<ProductDetails />} />
 
       {/* Auth (relative) */}
       <Route path="login" element={<Login />} />

@@ -1,5 +1,5 @@
 import PublicLayout from "../../../components/layout/PublicLayout";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import authApi from "../../../api/authApi";
 
@@ -8,6 +8,7 @@ export default function ActivateAccount() {
   const token = search.get("token");
   const [status, setStatus] = useState("pending");
   const [message, setMessage] = useState("");
+  const hasRun = useRef(false);
 
   useEffect(() => {
     async function run() {
@@ -20,12 +21,17 @@ export default function ActivateAccount() {
         const res = await authApi.activateAccount(token);
         setStatus("success");
         setMessage(res.message);
+        await new Promise((r) => setTimeout(r, 6000));
       } catch (err) {
         setStatus("error");
         setMessage(err?.message || "Erreur activation");
       }
     }
-    run();
+
+    if (!hasRun.current) {
+      hasRun.current = true;
+      run();
+    }
   }, [token]);
 
   return (
